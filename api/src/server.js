@@ -18,6 +18,7 @@ import { paymentRouter, stripeWebhookHandler } from "./payments.js";
 import paystackRouter, { paystackWebhookHandler } from "./paystack.js";
 
 const app = express();
+app.use((req,res,next)=>{ res.set("Cache-Control","no-store, no-cache, must-revalidate"); res.set("Pragma","no-cache"); res.set("Expires","0"); next(); });
 app.get('/api/config', (req, res) => res.json({ env: process.env.APP_ENV === 'production' ? 'live' : 'sandbox' }));
 
 app.set("trust proxy", 1);
@@ -628,8 +629,6 @@ import("./merchant.js").then(m=>{ app.use("/api/merchant", m.default || m); cons
 import("./wallet-api.js").then(m=>{ app.use("/api", m.default || m); console.log("wallet-api wired"); }).catch(e=>console.log("wallet-api skipped:", e.message));
 
 
-// EFIKPAY: never serve old cached html
-app.use((req,res,next)=>{ if(req.path==="/" || req.path.endsWith(".html") || req.path==="/wallet/" || req.path==="/wallet"){ res.set("Cache-Control","no-store, no-cache, must-revalidate"); } next(); });
 
 app.listen(
   PORT,
