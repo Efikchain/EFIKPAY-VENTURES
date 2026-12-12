@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EFIKPAY VENTURES — Wallet & Merchant Payments Worldwide</title>
+<meta name="description" content="EFIKPAY VENTURES — Send, receive and withdraw in NGN, USD, GBP, USDT BEP20.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#070b09;color:#eafff3}
+a{color:#2ee6a8;text-decoration:none}button{cursor:pointer}
+header{position:sticky;top:0;background:#070b09;border-bottom:1px solid #1c2a24;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:20;flex-wrap:wrap;gap:8px}
+header b{font-size:20px;letter-spacing:.5px}nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center}nav a{color:#cfe8da;font-size:14px}
+.btn{background:#2ee6a8;color:#07120c;font-weight:900;padding:11px 18px;border-radius:12px;border:0}.btn2{border:1px solid #2a3d34;color:#fff;font-weight:800;padding:10px 16px;border-radius:12px;background:transparent}
+select{background:#121a17;color:#fff;border:1px solid #2a3d34;border-radius:10px;padding:9px}
+.hero{padding:44px 16px 20px;max-width:1080px;margin:auto}.hero h1{font-size:46px;line-height:1.05;margin:10px 0}.hero p{color:#b9d2c2;font-size:18px;line-height:1.6;max-width:700px}
+section{max-width:1080px;margin:auto;padding:22px 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:#121a17;border:1px solid #23332c;border-radius:18px;padding:18px}.card p{color:#9bb8a9;line-height:1.55;font-size:14px}.card h3{margin:6px 0}
+.pill{display:inline-block;background:#141d19;border:1px solid #23332c;border-radius:999px;padding:7px 12px;margin:4px 4px 0 0;font-size:13px;cursor:pointer}.pill.on{background:#2ee6a8;color:#07120c;font-weight:800}
+.box{background:#0f1a15;border:1px solid #23332c;border-radius:18px;padding:18px}
+input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px solid #2a3d34;background:#070b09;color:#fff;margin:8px 0;font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{padding:10px 16px;border-radius:999px;border:1px solid #2a3d34;background:#121a17;color:#fff}.tab.on{background:#2ee6a8;color:#07120c;font-weight:800}
+.faq{border-bottom:1px solid #23332c;padding:14px 0;cursor:pointer}.faq p{display:none;color:#9bb8a9;line-height:1.6}.faq.open p{display:block}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:flex-end;z-index:50}.sheet.open{display:flex}
+.sheetbox{background:#121a17;width:100%;border-radius:24px 24px 0 0;padding:18px;max-height:88vh;overflow:auto}
+.small{font-size:13px;color:#9bb8a9;line-height:1.6}.ok{color:#7dffc4}.err{color:#ffb3b3}.warn{color:#ffd9a0}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #23332c;padding:10px;text-align:left}
+footer{border-top:1px solid #23332c;padding:24px 16px;color:#9bb8a9;font-size:13px;line-height:1.8}footer a{color:#cfe8da}
+@media(max-width:640px){.hero h1{font-size:32px}}
+</style></head><body>
+<header><b>EFIKPAY VENTURES</b>
+<nav><a href="#how" onclick="go('how')">How it works</a><a href="#currencies" onclick="go('currencies')">Currencies</a><a href="#merchant" onclick="go('merchant')">Merchants</a><a href="#faq" onclick="go('faq')">FAQ</a><a href="#support" onclick="go('support')">Support</a>
+<select id="lang" onchange="setLang(this.value)"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="ha">Hausa</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option></select>
+<button class="btn" onclick="openWallet()">Open Wallet</button></nav></header>
+
+<div class="hero">
+<p style="color:#2ee6a8;font-weight:800;margin:0" id="t-kicker">WALLET • PAYMENTS • WORLDWIDE</p>
+<h1 id="t-h1">Send, receive<br>and withdraw<br>real money.<br>One wallet.</h1>
+<p id="t-sub">EFIKPAY VENTURES is a real wallet and merchant payment app. After registration and verification, you can hold, send and withdraw in NGN, USD, GBP and USDT (BEP20) — each currency in its own wallet, never mixed.</p>
+<p><button class="btn" onclick="openRegister()">Create Account — Register</button> &nbsp; <button class="btn2" onclick="openLogin()">Log in</button> &nbsp; <button class="btn2" onclick="go('merchant')">I am a Merchant</button></p>
+<div><span class="pill on" data-cur="NGN" onclick="pickCur('NGN')">NGN — Naira</span><span class="pill" data-cur="USD" onclick="pickCur('USD')">USD — Dollar</span><span class="pill" data-cur="GBP" onclick="pickCur('GBP')">GBP — Pounds</span><span class="pill" data-cur="USDT" onclick="pickCur('USDT')">USDT — BEP20</span></div>
+<div class="box" style="margin-top:14px"><b>Currency calculator — <span id="curLabel">NGN</span></b><p class="small">Type an amount. This shows what you typed in the selected currency. No rate is applied until checkout shows the real rate.</p>
+<input id="calcAmt" type="number" placeholder="Enter amount" oninput="calc()"><p id="calcOut">Enter an amount above.</p><button class="btn2" onclick="openRegister()">Continue with this amount →</button></div>
+</div>
+
+<section id="how"><h2 id="t-how">How it works — 5 steps, always in this order</h2><div class="box"><div class="tabs" id="stepsTabs"></div><div id="stepBody" style="margin-top:12px"></div></div></section>
+
+<section><h2 id="t-users">For Users</h2><div class="grid" id="userCards"></div></section>
+
+<section id="currencies"><h2>Currencies — Separate wallets, never mixed</h2><table><tr><th>Currency</th><th>Send to</th><th>Withdraw to</th><th>Action</th></tr>
+<tr><td><b>NGN</b></td><td>EfikPay ID / Phone / Bank</td><td>Verified bank</td><td><button class="btn2" onclick="pickCur('NGN');openRegister()">Use NGN</button></td></tr>
+<tr><td><b>USD</b></td><td>EfikPay user / Bank</td><td>Verified bank</td><td><button class="btn2" onclick="pickCur('USD');openRegister()">Use USD</button></td></tr>
+<tr><td><b>GBP</b></td><td>EfikPay user / Bank</td><td>Verified bank</td><td><button class="btn2" onclick="pickCur('GBP');openRegister()">Use GBP</button></td></tr>
+<tr><td><b>USDT BEP20</b></td><td>BEP20 address 0x... (42 chars)</td><td>Own BEP20 address</td><td><button class="btn2" onclick="pickCur('USDT');openRegister()">Use USDT</button></td></tr></table>
+<p class="warn">⚠️ USDT BEP20: blockchain transfers are final and cannot be reversed. Check the full address, network (BEP20), and fee before you confirm.</p></section>
+
+<section id="merchant"><h2>For Merchants — EFIKPAY VENTURES</h2><div class="grid">
+<div class="card"><h3>🏪 1. Create Merchant Profile</h3><p>Business name only. Status shows pending until approved.</p><button class="btn2" onclick="openMerchant()">Create Merchant Profile</button></div>
+<div class="card"><h3>🧾 2. Create Payment Request</h3><p>For a real product or service. Customer sees exact amount before paying.</p><button class="btn2" onclick="openMerchant()">Create Payment Request</button></div>
+<div class="card"><h3>📊 3. Track</h3><p>Every request: reference, amount, currency, status — pending / completed / failed.</p><button class="btn2" onclick="openMerchant()">View My Requests</button></div>
+</div></section>
+
+<section><h2>Fees &amp; Refunds</h2><div class="box"><p style="line-height:1.7">Fees, if any, are shown clearly at checkout <b>before</b> you confirm — never hidden.<br>If a payment fails, it is auto-refunded to the payer with a reference.<br>If you were charged but the wallet was not credited, contact Support with reference + amount + currency + date.</p><button class="btn2" onclick="go('support')">Contact Support</button></div></section>
+
+<section id="faq"><h2>FAQ — Click a question</h2><div id="faqs"></div></section>
+
+<section id="support"><h2>Support — EFIKPAY VENTURES</h2><div class="box">
+<div class="tabs"><button class="tab on" onclick="supportTab('contact',this)">Contact</button><button class="tab" onclick="supportTab('failed',this)">Failed Payment</button><button class="tab" onclick="supportTab('kyc',this)">KYC Help</button></div>
+<div id="supportBody" style="margin-top:12px"></div></div></section>
+
+<section><h2>What EfikPay is NOT</h2><p style="line-height:1.7;color:#b9d2c2">EFIKPAY VENTURES is not a bank. Real money movement is processed through licensed processors and banks. EfikPay does not offer betting, loans, investment, forex trading, or crypto-to-cash exchange.</p>
+<p><button class="btn" onclick="openRegister()">Create Account</button> <button class="btn2" onclick="openWallet()">Open Wallet</button></p></section>
+
+<footer><b>EFIKPAY VENTURES</b><br>
+<a href="#" onclick="openPage('terms')">Terms</a> • <a href="#" onclick="openPage('privacy')">Privacy</a> • <a href="#" onclick="openPage('refund')">Refund Policy</a> • <a href="#" onclick="go('support')">Support</a><br>
+© 2026 EFIKPAY VENTURES. Money moves only after confirmation. Never share your PIN or OTP with anyone.</footer>
+
+<div class="sheet" id="sheet"><div class="sheetbox"><button onclick="closeSheet()" style="float:right;background:none;border:0;color:#fff;font-size:24px">×</button><div id="sheetBody"></div></div></div>
+<script>
+const API=location.origin; let CUR='NGN';
+const $=s=>document.querySelector(s);
+function go(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+function openSheet(h){$('#sheetBody').innerHTML=h;$('#sheet').classList.add('open')}
+function closeSheet(){$('#sheet').classList.remove('open')}
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+function pickCur(c){CUR=c;document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('on',p.dataset.cur===c));$('#curLabel').textContent=c;calc()}
+function calc(){const v=Number($('#calcAmt').value);$('#calcOut').textContent=!v?'Enter an amount above.':('You entered: '+CUR+' '+v.toLocaleString()+' — Real rate and fee will show at checkout before you confirm.')}
+const STEPS=[
+['1. Register','Create account with email + phone. You will verify your email / phone before you can use money features.'],
+['2. Verify','Confirm your email / phone. This proves the account is yours.'],
+['3. Complete KYC','Name exactly as on your ID. Money features stay LOCKED until KYC is approved.'],
+['4. Add Money','Choose currency, enter amount, review exact amount + fee, confirm with PIN.'],
+['5. Send / Withdraw','Send to EfikPay ID, bank, or BEP20 address. Withdraw to verified bank or own BEP20 address. Balance changes only after confirmation.']];
+function renderSteps(i=0){$('#stepsTabs').innerHTML=STEPS.map((s,j)=>`<button class="tab ${j===i?'on':''}" onclick="renderSteps(${j})">${s[0]}</button>`).join('');$('#stepBody').innerHTML=`<h3>${STEPS[i][0]}</h3><p style="line-height:1.7">${STEPS[i][1]}</p><button class="btn" onclick="openRegister()">Start Step 1 — Register</button>`}
+renderSteps();
+const CARDS=[['💰 Wallet','Separate balances for NGN, USD, GBP, USDT. Every movement has reference, date, amount, status.','openWallet()'],['↗ Send','To EfikPay ID, phone, bank, or BEP20 address. Review Amount + Currency + To + Fee, then confirm.','openRegister()'],['↙ Withdraw','NGN / USD / GBP to verified bank. USDT to own BEP20 address.','openRegister()'],['🎯 Savings','Save for a goal. Withdraw only to your verified account.','openWallet()'],['👥 Beneficiaries','Save people you send to often. Confirm the name before sending.','openWallet()'],['🔐 Security','PIN for every money move. Never share PIN or OTP.','openWallet()']];
+$('#userCards').innerHTML=CARDS.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p><button class="btn2" onclick="${c[2]}">Open →</button></div>`).join('');
+const FAQS=[['Is EfikPay a bank?','No. EFIKPAY VENTURES is a wallet + merchant payment app. Real money movement is processed through licensed processors and banks.'],['When can I send / withdraw?','After Register → Verify → KYC approved. Until then, money features are locked.'],['Can I use NGN, USD, GBP and USDT?','Yes. Each currency has its own wallet. NGN to bank, USD/GBP to bank, USDT to BEP20 address only.'],['What if my payment fails?','It is auto-refunded to the payer with a reference. Contact Support with reference + amount + date if you were charged but not credited.'],['Is USDT BEP20 reversible?','No. Blockchain transfers are final. Check the full 0x address, network BEP20, and fee before you confirm.'],['Can merchants receive money?','Yes. Create a Merchant Profile, create a Payment Request, customer pays, you track status by reference.']];
+$('#faqs').innerHTML=FAQS.map((f,i)=>`<div class="faq" onclick="this.classList.toggle('open')"><b>${f[0]} — Click to open</b><p>${f[1]}</p></div>`).join('');
+function supportTab(kind,el){document.querySelectorAll('#support .tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');
+ if(kind==='contact')$('#supportBody').innerHTML=`<input id="cName" placeholder="Your name"><input id="cEmail" placeholder="Your email"><textarea id="cMsg" placeholder="How can we help?"></textarea><button class="btn" onclick="sendSupport()">Send Message</button><p id="cOut" class="small"></p>`;
+ if(kind==='failed')$('#supportBody').innerHTML=`<p class="small">For a failed payment, send reference + amount + currency + date.</p><input id="fRef" placeholder="Payment reference"><input id="fAmt" placeholder="Amount"><input id="fCur" placeholder="Currency — NGN / USD / GBP / USDT"><button class="btn" onclick="sendSupport()">Report Failed Payment</button><p id="cOut" class="small"></p>`;
+ if(kind==='kyc')$('#supportBody').innerHTML=`<p class="small">KYC stays locked until approved. Use the name exactly as on your ID. Do not send ID photos in chat — use the Wallet KYC form.</p><button class="btn" onclick="openWallet()">Open Wallet — Complete KYC</button><p id="cOut" class="small"></p>`;}
+supportTab('contact',document.querySelector('#support .tab'));
+async function sendSupport(){try{const r=await fetch(API+'/api/support',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('#cName')?.value||'',email:$('#cEmail')?.value||'',message:$('#cMsg')?.value||$('#fRef')?.value||'',reference:$('#fRef')?.value||'',amount:$('#fAmt')?.value||''})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Server returned '+r.status);$('#cOut').innerHTML='<span class="ok">Message sent. Reference: '+(d.reference||'saved')+'</span>';}catch(e){$('#cOut').innerHTML='<span class="err">Message did NOT send: '+e.message+' — Save your message and try again, or use Wallet Support.</span>';}}
+function openWallet(){location.href='/wallet/'}
+function openRegister(){openSheet(`<h2>Create Account — EFIKPAY VENTURES</h2><p class="small">Register first. Then Verify, then KYC. Money features unlock only after KYC approval.</p><input id="rEmail" placeholder="Email"><input id="rPhone" placeholder="Phone"><input id="rPass" type="password" placeholder="Password"><button class="btn" onclick="doRegister()">Create Account</button><p id="rOut" class="small"></p><button class="btn2" onclick="openLogin()">Already have account? Log in</button>`)}
+async function doRegister(){try{const r=await fetch(API+'/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('#rEmail').value,phone:$('#rPhone').value,password:$('#rPass').value,currency:CUR})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Register failed');$('#rOut').innerHTML='<span class="ok">Account created. Now verify, then complete KYC in the Wallet.</span>';setTimeout(openWallet,1200);}catch(e){$('#rOut').innerHTML='<span class="err">Register did NOT complete: '+e.message+'</span>';}}
+function openLogin(){openSheet(`<h2>Log in</h2><input id="lEmail" placeholder="Email"><input id="lPass" type="password" placeholder="Password"><button class="btn" onclick="doLogin()">Log in</button><p id="lOut" class="small"></p>`)}
+async function doLogin(){try{const r=await fetch(API+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('#lEmail').value,password:$('#lPass').value})});const d=await r.json();if(!r.ok||!d.token)throw new Error(d.error||'Login failed');localStorage.setItem('efik_token',d.token);$('#lOut').innerHTML='<span class="ok">Logged in. Opening Wallet…</span>';setTimeout(openWallet,800);}catch(e){$('#lOut').innerHTML='<span class="err">Login did NOT complete: '+e.message+'</span>';}}
+function openMerchant(){openSheet(`<h2>Merchant — EFIKPAY VENTURES</h2><p class="small">Step 1: Create profile. Step 2: Create payment request. You must be logged in.</p><input id="biz" placeholder="Business name"><button class="btn" onclick="saveMerchant()">Save Merchant Profile</button><hr><input id="mAmt" type="number" placeholder="Amount"><input id="mDesc" placeholder="What is this payment for?"><button class="btn" onclick="createLink()">Create Payment Request</button><p id="mOut" class="small"></p>`)}
+async function apiAuth(path,body){const t=localStorage.getItem('efik_token');if(!t)throw new Error('Log in first');const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.error||'Server returned '+r.status);return d}
+async function saveMerchant(){try{const d=await apiAuth('/api/merchant/profile',{business_name:$('#biz').value});$('#mOut').innerHTML='<span class="ok">Merchant saved: '+d.merchant.business_name+' — Status: '+d.merchant.status+'</span>';}catch(e){$('#mOut').innerHTML='<span class="err">'+e.message+'</span>';}}
+async function createLink(){try{const d=await apiAuth('/api/merchant/payment-links',{amount:Number($('#mAmt').value),currency:CUR,description:$('#mDesc').value});$('#mOut').innerHTML='<span class="ok">Payment Request created. Reference: '+d.payment_link.reference+'</span>';}catch(e){$('#mOut').innerHTML='<span class="err">'+e.message+'</span>';}}
+const PAGES={terms:`<h2>Terms</h2><p class="small">EFIKPAY VENTURES Terms: You must register with true details, complete KYC before money features, confirm every payment, and never share PIN/OTP. Money moves only after confirmation. Failed payments are auto-refunded.</p>`,privacy:`<h2>Privacy</h2><p class="small">We collect only what is needed: email, phone, KYC details, transaction history. We never show your BVN, card number, PIN or secrets on screen. We never sell your data.</p>`,refund:`<h2>Refund Policy</h2><p class="small">Failed payments are auto-refunded to the payer. USDT BEP20 on-chain transfers are final and cannot be refunded. If charged but not credited, contact Support with reference + amount + currency + date.</p>`};
+function openPage(k){openSheet(PAGES[k])}
+const LANG={en:{h1:'Send, receive<br>and withdraw<br>real money.<br>One wallet.',sub:'EFIKPAY VENTURES is a real wallet and merchant payment app. After registration and verification, you can hold, send and withdraw in NGN, USD, GBP and USDT (BEP20) — each currency in its own wallet, never mixed.'},fr:{h1:'Envoyez, recevez<br>et retirez<br>de l’argent réel.<br>Un seul portefeuille.',sub:'EFIKPAY VENTURES est un vrai portefeuille. Après inscription et vérification, vous pouvez détenir, envoyer et retirer en NGN, USD, GBP et USDT (BEP20).'},es:{h1:'Envía, recibe<br>y retira<br>dinero real.<br>Una billetera.',sub:'EFIKPAY VENTURES es una billetera real. Después del registro y la verificación, puedes enviar y retirar en NGN, USD, GBP y USDT (BEP20).'},pt:{h1:'Envie, receba<br>e saque<br>dinheiro real.<br>Uma carteira.',sub:'EFIKPAY VENTURES é uma carteira real. Após registro e verificação, você pode enviar e sacar em NGN, USD, GBP e USDT (BEP20).'},ha:{h1:'Aika, karɓa<br>kuma ka janye<br>kuɗi na gaskiya.<br>Walati ɗaya.',sub:'EFIKPAY VENTURES walati ne na gaskiya. Bayan rajista da tantancewa, zaka iya aikawa da janyewa a NGN, USD, GBP da USDT (BEP20).'},yo:{h1:'Fi, gba<br>kí o sì yọ<br>owó gidi.<br>Apamọwọ kan.',sub:'EFIKPAY VENTURES jẹ apamọwọ gidi. Lẹhin iforukọsilẹ ati ijẹrisi, o le fi ranṣẹ ati yọ kuro ni NGN, USD, GBP ati USDT (BEP20).'},ig:{h1:'Zipu, nata<br>ma wepụ<br>ego ezigbo.<br>Otu obere akpa.',sub:'EFIKPAY VENTURES bụ ezigbo obere akpa. Mgbe ndebanye aha na nkwenye gasịrị, ị nwere ike izipu ma wepụ na NGN, USD, GBP na USDT (BEP20).'}};
+function setLang(l){const d=LANG[l]||LANG.en;$('#t-h1').innerHTML=d.h1;$('#t-sub').textContent=d.sub;document.documentElement.lang=l}
+</script></body></html>

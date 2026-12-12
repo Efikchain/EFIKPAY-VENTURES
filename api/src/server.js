@@ -1,4 +1,6 @@
 import rateLimit from "express-rate-limit";
+import path from 'path';
+import { fileURLToPath } from 'url';
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -602,6 +604,28 @@ app.get(
 
 const PORT =
   Number(process.env.PORT || 8080);
+
+
+// --- EFIKPAY VENTURES: Website + Wallet static, wired together ---
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+app.use("/", express.static(path.join(__dirname, "../website")));
+app.use("/wallet", express.static(path.join(__dirname, "../wallet")));
+
+
+// --- EFIKPAY: merchant wire (auto) ---
+
+
+// --- EFIKPAY: health (auto) ---
+app.get("/api/health", (req,res)=>res.json({ok:true, service:"efikpay", merchant: true}));
+
+
+// --- EFIKPAY: merchant wire ESM (auto) ---
+import("./merchant.js").then(m=>{ app.use("/api/merchant", m.default || m); console.log("merchant wired"); }).catch(e=>console.log("merchant wire skipped:", e.message));
+
+
+// --- EFIKPAY: wallet-api wire (auto) ---
+import("./wallet-api.js").then(m=>{ app.use("/api", m.default || m); console.log("wallet-api wired"); }).catch(e=>console.log("wallet-api skipped:", e.message));
 
 app.listen(
   PORT,

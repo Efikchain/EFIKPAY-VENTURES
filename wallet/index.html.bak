@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EFIKPAY VENTURES</title><style>
+*{box-sizing:border-box}body{margin:0;background:#070b09;color:#eafff3;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:98px}
+header{position:sticky;top:0;z-index:10;background:#070b09;padding:16px 16px 10px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1c2a24}
+header b{font-size:20px;letter-spacing:.5px}header small{display:block;color:#9bb8a9;font-size:11px;margin-top:2px}
+.lock{font-size:12px;background:#1a2b22;border:1px solid #2a3d34;padding:7px 10px;border-radius:999px}
+.wrap{padding:14px}.card{background:linear-gradient(135deg,#0f7a55,#08392a);border-radius:24px;padding:18px}
+.muted{color:#cfe8da;font-size:14px}.bal{font-size:42px;font-weight:900;margin:8px 0 14px}
+.idrow{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.idrow b{font-size:18px}.copy{background:#f5c542;border:0;padding:9px 14px;border-radius:10px;font-weight:800}
+.kyc{font-size:12px;color:#ffd9a0;margin:12px 2px 8px}.big{width:100%;border:0;border-radius:14px;padding:15px;background:#2ee6a8;font-size:17px;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+button.tile{background:#141d19;border:1px solid #23332c;color:#fff;border-radius:16px;padding:14px 4px;min-height:80px;font-size:12px}.tile span{display:block;font-size:22px;margin-bottom:6px}
+.section{background:#121a17;border:1px solid #23332c;border-radius:18px;padding:16px;margin-top:16px}.section h3{margin:0 0 6px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid #24332c;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#070b09;border-top:1px solid #23332c;display:flex;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;color:#8fa89a;font-weight:700;font-size:14px}.active{color:#2ee6a8!important}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:flex-end;z-index:50}.sheet.open{display:flex}
+.box{background:#121a17;width:100%;border-radius:24px 24px 0 0;padding:18px;max-height:88vh;overflow:auto}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #2a3d34;background:#070b09;color:#fff;margin:8px 0;font-size:16px}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#2ee6a8;font-weight:900;font-size:16px;margin-top:8px}
+.ghost{background:#24332c;color:#fff}.small{font-size:13px;color:#9bb8a9;line-height:1.55}.ok{color:#7dffc4}.err{color:#ffb3b3}.close{float:right;background:none;border:0;color:#fff;font-size:24px}
+</style></head><body>
+<header><div><b>EFIKPAY VENTURES</b><small>Wallet • Payments • Worldwide</small></div><span class="lock">🔒 Secured</span></header>
+<div class="wrap"><div class="card">
+<div class="muted">Available balance <button id="eyeBtn" style="float:right;background:none;border:0;font-size:20px">👁️</button></div>
+<div class="bal" id="balance">—</div>
+<div class="idrow"><span>EfikPay ID &nbsp;<b id="payId">—</b></span><button class="copy" id="copyBtn">Copy</button></div>
+<div class="kyc" id="kycLine">Not connected — log in to load your real balance</div>
+<button class="big" id="addMoneyBtn">+ Add Money</button>
+<p class="small">Balance is loaded from your account only. No balance is shown until the server returns it. Money moves only after confirmation.</p></div>
+<div class="grid" id="tiles"></div>
+<div class="section"><h3>Wallet</h3>
+<div class="row"><span>💳 My Card</span><button class="copy" onclick="openCard()">View</button></div>
+<div class="row"><span>🎯 Savings</span><button class="copy" onclick="openSavings()">View</button></div>
+<div class="row"><span>👥 Beneficiaries</span><button class="copy" onclick="openBeneficiaries()">View</button></div>
+<div class="row"><span>🧾 Statements</span><button class="copy" onclick="openStatements()">View</button></div>
+<div class="row"><span>🔐 Security &amp; PIN</span><button class="copy" onclick="openSecurity()">View</button></div></div>
+<div class="section"><div style="display:flex;justify-content:space-between"><h3>Recent activity</h3><button id="seeAll" style="background:none;border:0;color:#2ee6a8;font-weight:800">See all</button></div><div id="txList"><p class="small">Log in to load activity.</p></div></div>
+<div class="section"><h3>Send &amp; Receive — Worldwide</h3><p class="small">Share your EfikPay ID to receive. Send to an EfikPay ID after confirmation. Currency is shown clearly before you confirm.</p></div></div>
+<nav><button class="active" data-nav="home">Home</button><button data-nav="cards">Cards</button><button data-nav="support">Support</button><button data-nav="me">Me</button></nav>
+<div class="sheet" id="sheet"><div class="box"><button class="close" id="closeSheet">×</button><div id="sheetBody"></div></div></div>
+<script>
+const API = location.origin;
+let S={token:localStorage.getItem('efik_token')||'',show:true,balance:null,kyc:'',id:'—',tx:[]};
+const $=s=>document.querySelector(s);
+const money=(n,c)=> (c||'₦')+Number(n||0).toLocaleString('en-NG',{minimumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function openSheet(h){$('#sheetBody').innerHTML=h;$('#sheet').classList.add('open')}
+function closeSheet(){$('#sheet').classList.remove('open')}
+$('#closeSheet').onclick=closeSheet; $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{'Content-Type':'application/json',...(S.token?{Authorization:'Bearer '+S.token}:{}),...(opt.headers||{})}});let d={};try{d=await r.json()}catch{} if(!r.ok) throw new Error(d.error||('Server returned '+r.status+' for '+path)); return d}
+async function loadAll(){ if(!S.token) return; try{ const m=await api('/api/me'); S.balance=m.wallet?.balance??m.balance??null; S.kyc=m.user?.kyc_status||m.kyc_status||''; S.id=m.user?.efikpay_id||m.efikpay_id||'—'; $('#payId').textContent=S.id; $('#kycLine').textContent='Verification: '+(S.kyc||'—'); $('#balance').textContent=S.balance===null?'—':(S.show?money(S.balance):'₦••••••'); }catch(e){ $('#kycLine').textContent='Could not load account: '+e.message; } try{ const d=await api('/api/transactions?limit=20'); S.tx=d.transactions||d.tx||[]; $('#txList').innerHTML=S.tx.length?S.tx.map(t=>`<div class="row"><span>${esc(t.description||t.type||'Transaction')}<br><small>${esc(t.created_at||'')}</small></span><b>${esc(t.currency||'')} ${esc(t.amount)}</b></div>`).join(''):'<p class="small">No activity yet.</p>'; }catch(e){ $('#txList').innerHTML='<p class="small err">Activity not available: '+esc(e.message)+'</p>'; } }
+function needLogin(){ if(!S.token){ openSheet(`<h2>Log in / Register</h2><input id="em" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button class="btn" onclick="doAuth('login')">Log in</button><button class="btn ghost" onclick="doAuth('register')">Create account</button><p id="authMsg" class="small"></p>`); return true } return false }
+async function doAuth(mode){ try{ const d=await api('/api/auth/'+mode,{method:'POST',body:JSON.stringify({email:$('#em').value,password:$('#pw').value})}); if(!d.token) throw new Error('No token returned'); S.token=d.token; localStorage.setItem('efik_token',S.token); closeSheet(); await loadAll(); }catch(e){ $('#authMsg').textContent=e.message } }
+function needKyc(){ if(S.kyc!=='approved'){ openSheet(`<h2>Verification Required</h2><p class="small">Add Money, Transfer and Pay Me are locked until verification is approved.</p><button class="btn" onclick="kycForm()">Complete Verification</button>`); return true } return false }
+function kycForm(){ openSheet(`<h2>Complete Verification</h2><input id="fn" placeholder="Full name as on ID"><input id="idn" placeholder="ID number"><button class="btn" onclick="submitKyc()">Submit for Review</button><p id="kMsg" class="small"></p>`) }
+async function submitKyc(){ try{ await api('/api/kyc',{method:'POST',body:JSON.stringify({full_name:$('#fn').value,id_number:$('#idn').value})}); $('#kMsg').innerHTML='<span class="ok">Submitted. Wait for approval — money features stay locked until then.</span>'; }catch(e){ $('#kMsg').textContent=e.message } }
+const TILES=[['transfer','↗','Transfer'],['payme','↙','Pay Me'],['activity','☰','Activity'],['airtime','📱','Airtime'],['data','📶','Data'],['bills','💡','Bills'],['merchant','🏪','Merchant'],['more','•••','More']];
+function render(){ $('#tiles').innerHTML=TILES.map(([k,i,l])=>`<button class="tile" onclick="tile('${k}')"><span>${i}</span>${l}</button>`).join('') }
+async function tile(k){
+ if(k==='activity'){ openSheet('<h2>Activity</h2><div>'+$('#txList').innerHTML+'</div>'); return }
+ if(k==='more'){ openSheet('<h2>More</h2><button class="btn ghost" onclick="openSavings()">Savings</button><button class="btn ghost" onclick="openBeneficiaries()">Beneficiaries</button><button class="btn ghost" onclick="openStatements()">Statements</button><button class="btn ghost" onclick="openSecurity()">Security & PIN</button>'); return }
+ if(k==='payme'){ if(needLogin()||needKyc())return; openSheet(`<h2>Receive Money</h2><p>Share this ID. Sender must confirm before money moves.</p><p style="text-align:center"><b>${esc(S.id)}</b></p><button class="btn" onclick="copyId()">Copy EfikPay ID</button>`); return }
+ if(k==='transfer'){ if(needLogin()||needKyc())return; openSheet(`<h2>Transfer</h2><p class="small">Balance: ${S.balance===null?'—':money(S.balance)}</p><input id="to" placeholder="Recipient EfikPay ID"><input id="amt" type="number" placeholder="Amount"><input id="note" placeholder="Note (optional)"><button class="btn" onclick="doTransfer()">Review & Confirm</button><p id="tMsg" class="small"></p>`); return }
+ if(k==='merchant'){ if(needLogin())return; openSheet(`<h2>Merchant</h2><input id="biz" placeholder="Business name"><button class="btn" onclick="saveMerchant()">Save Merchant Profile</button><hr><input id="mAmt" type="number" placeholder="Amount (NGN)"><input id="mDesc" placeholder="What is this payment for?"><button class="btn" onclick="createLink()">Create Payment Request</button><p id="mMsg" class="small"></p><button class="btn ghost" onclick="listLinks()">View My Payment Requests</button><div id="links"></div>`); return }
+ if(['airtime','data','bills'].includes(k)){ if(needLogin()||needKyc())return; const t=k==='airtime'?'Airtime':k==='data'?'Data':'Bills'; openSheet(`<h2>${t}</h2><input id="sNum" placeholder="Phone / Meter number"><input id="sAmt" type="number" placeholder="Amount"><button class="btn" onclick="doBill('${k}')">Review & Confirm</button><p id="bMsg" class="small"></p>`); return }
+}
+async function doTransfer(){ const a=Number($('#amt').value); if(!$('#to').value){$('#tMsg').textContent='Enter recipient.';return} if(!a||a<=0){$('#tMsg').textContent='Enter a valid amount.';return} if(S.balance!==null&&a>S.balance){$('#tMsg').textContent='Insufficient balance.';return} if(!confirm('Send ₦'+a+' to '+$('#to').value+'?'))return; try{ const d=await api('/api/transfer',{method:'POST',body:JSON.stringify({to:$('#to').value,amount:a,note:$('#note').value})}); $('#tMsg').innerHTML='<span class="ok">Done: '+(d.message||'Transfer completed by server.')+'</span>'; await loadAll(); }catch(e){ $('#tMsg').textContent='Transfer did NOT go through: '+e.message } }
+async function saveMerchant(){ try{ const d=await api('/api/merchant/profile',{method:'POST',body:JSON.stringify({business_name:$('#biz').value})}); $('#mMsg').innerHTML='<span class="ok">Merchant saved: '+esc(d.merchant.business_name)+' — Status: '+esc(d.merchant.status)+'</span>'; }catch(e){ $('#mMsg').textContent=e.message } }
+async function createLink(){ try{ const d=await api('/api/merchant/payment-links',{method:'POST',body:JSON.stringify({amount:Number($('#mAmt').value),currency:'NGN',description:$('#mDesc').value})}); $('#mMsg').innerHTML='<span class="ok">Request created. Reference: '+esc(d.payment_link.reference)+'</span>'; }catch(e){ $('#mMsg').textContent=e.message } }
+async function listLinks(){ try{ const d=await api('/api/merchant/payment-links'); $('#links').innerHTML=(d.payment_links||[]).map(x=>`<div class="row"><span>${esc(x.description||'Payment')}<br><small>${esc(x.reference)}</small></span><b>₦${esc(x.amount)} — ${esc(x.status)}</b></div>`).join('')||'<p class="small">No requests yet.</p>'; }catch(e){ $('#links').textContent=e.message } }
+async function doBill(kind){ try{ const d=await api('/api/bills',{method:'POST',body:JSON.stringify({kind,number:$('#sNum').value,amount:Number($('#sAmt').value)})}); $('#bMsg').innerHTML='<span class="ok">Done: '+(d.message||'Bill completed by server.')+'</span>'; await loadAll(); }catch(e){ $('#bMsg').textContent='Bill did NOT go through: '+e.message } }
+async function openCard(){ if(needLogin())return; try{ const d=await api('/api/cards'); openSheet('<h2>My Card</h2><div>'+JSON.stringify(d).slice(0,500)+'</div>'); }catch(e){ openSheet('<h2>My Card</h2><p class="small err">Card service not connected yet: '+esc(e.message)+'</p><p class="small">Your card is issued only after verification. No card number is shown until then.</p>'); } }
+async function openSavings(){ if(needLogin())return; try{ const d=await api('/api/savings'); openSheet(`<h2>Savings</h2><p class="small">Total saved: ${esc(d.total??'—')}</p><input id="svAmt" type="number" placeholder="Amount to save"><button class="btn" onclick="saveMoney()">Save</button><p id="svMsg" class="small"></p>`); }catch(e){ openSheet('<h2>Savings</h2><p class="small err">Savings service not connected yet: '+esc(e.message)+'</p>'); } }
+async function saveMoney(){ try{ const d=await api('/api/savings/deposit',{method:'POST',body:JSON.stringify({amount:Number($('#svAmt').value)})}); $('#svMsg').innerHTML='<span class="ok">'+esc(d.message||'Saved.')+'</span>'; await loadAll(); }catch(e){ $('#svMsg').textContent='Save did NOT go through: '+e.message } }
+async function openBeneficiaries(){ if(needLogin())return; try{ const d=await api('/api/beneficiaries'); const list=d.beneficiaries||[]; openSheet(`<h2>Beneficiaries</h2><div>${list.map(b=>`<div class="row"><span>${esc(b.name)}</span><b>${esc(b.account||b.efikpay_id||'')}</b></div>`).join('')||'<p class="small">No beneficiaries yet.</p>'}</div><input id="bName" placeholder="Name"><input id="bId" placeholder="EfikPay ID / Account"><button class="btn" onclick="addBen()">Save Beneficiary</button><p id="benMsg" class="small"></p>`); }catch(e){ openSheet('<h2>Beneficiaries</h2><p class="small err">Beneficiary service not connected yet: '+esc(e.message)+'</p>'); } }
+async function addBen(){ try{ await api('/api/beneficiaries',{method:'POST',body:JSON.stringify({name:$('#bName').value,account:$('#bId').value})}); $('#benMsg').innerHTML='<span class="ok">Saved.</span>'; }catch(e){ $('#benMsg').textContent='Save did NOT go through: '+e.message } }
+async function openStatements(){ if(needLogin())return; await loadAll(); openSheet('<h2>Statements</h2><div>'+$('#txList').innerHTML+'</div>'); }
+function openSecurity(){ openSheet(`<h2>Security & PIN</h2><p class="small">Use a strong PIN. Never share OTP or PIN.</p><input id="pin1" type="password" placeholder="Create 4-digit PIN" maxlength="4"><input id="pin2" type="password" placeholder="Confirm PIN" maxlength="4"><button class="btn" onclick="savePin()">Save PIN</button><p id="pinMsg" class="small"></p>`); }
+async function savePin(){ if($('#pin1').value!==$('#pin2').value||$('#pin1').value.length!==4){ $('#pinMsg').textContent='PINs must match and be 4 digits.'; return } try{ await api('/api/security/pin',{method:'POST',body:JSON.stringify({pin:$('#pin1').value})}); $('#pinMsg').innerHTML='<span class="ok">PIN saved by server.</span>'; }catch(e){ $('#pinMsg').textContent='PIN did NOT save: '+e.message } }
+function copyId(){ if(S.id==='—')return alert('Log in first'); navigator.clipboard.writeText(S.id).then(()=>alert('EfikPay ID copied')) }
+$('#copyBtn').onclick=copyId; $('#eyeBtn').onclick=()=>{ S.show=!S.show; if(S.balance!==null) $('#balance').textContent=S.show?money(S.balance):'₦••••••' };
+$('#addMoneyBtn').onclick=()=>{ if(needLogin()||needKyc())return; openSheet(`<h2>Add Money</h2><input id="aAmt" type="number" placeholder="Amount (NGN)"><button class="btn" onclick="addMoney()">Continue to Secure Payment</button><p id="aMsg" class="small"></p>`) };
+async function addMoney(){ const a=Number($('#aAmt').value); if(!a||a<=0){$('#aMsg').textContent='Enter a valid amount.';return} try{ const d=await api('/api/payments/initialize',{method:'POST',body:JSON.stringify({amount:a,currency:'NGN'})}); if(d.authorization_url||d.link){ location.href=d.authorization_url||d.link; } else { $('#aMsg').textContent='Payment service did not return a checkout link. Money was NOT taken.'; } }catch(e){ $('#aMsg').textContent='Add Money did NOT start: '+e.message } }
+$('#seeAll').onclick=()=>openSheet('<h2>Activity</h2><div>'+$('#txList').innerHTML+'</div>');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); const p=b.dataset.nav; if(p==='home')closeSheet(); if(p==='cards')openCard(); if(p==='support')openSheet('<h2>Support</h2><p class="small">EFIKPAY VENTURES Support.<br>For a failed payment, send: reference, amount, date.</p>'); if(p==='me'){ if(needLogin())return; openSheet(`<h2>Me</h2><p class="small">EfikPay ID: ${esc(S.id)}<br>Verification: ${esc(S.kyc)}<br>Balance: ${S.balance===null?'—':money(S.balance)}</p><button class="btn ghost" onclick="localStorage.removeItem('efik_token');location.reload()">Log out</button>`)} });
+render(); loadAll();
+</script></body></html>
