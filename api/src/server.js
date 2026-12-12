@@ -627,6 +627,10 @@ import("./merchant.js").then(m=>{ app.use("/api/merchant", m.default || m); cons
 // --- EFIKPAY: wallet-api wire (auto) ---
 import("./wallet-api.js").then(m=>{ app.use("/api", m.default || m); console.log("wallet-api wired"); }).catch(e=>console.log("wallet-api skipped:", e.message));
 
+
+// EFIKPAY: never serve old cached html
+app.use((req,res,next)=>{ if(req.path==="/" || req.path.endsWith(".html") || req.path==="/wallet/" || req.path==="/wallet"){ res.set("Cache-Control","no-store, no-cache, must-revalidate"); } next(); });
+
 app.listen(
   PORT,
   () => {
