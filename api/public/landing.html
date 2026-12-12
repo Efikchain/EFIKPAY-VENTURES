@@ -25,7 +25,7 @@ footer{border-top:1px solid #23332c;padding:24px 16px;color:#9bb8a9;font-size:13
 @media(max-width:640px){.hero h1{font-size:32px}}
 </style></head><body>
 <header><b>EFIKPAY VENTURES</b>
-<nav><a href="#how" onclick="go('how')">How it works</a><a href="#currencies" onclick="go('currencies')">Currencies</a><a href="#merchant" onclick="go('merchant')">Merchants</a><a href="#faq" onclick="go('faq')">FAQ</a><a href="#support" onclick="go('support')">Support</a>
+<nav><a href="#how" onclick="go('how')">How it works</a><a href="#currencies" onclick="go('currencies')">Currencies</a><a href="/wallet/?mode=merchant" onclick="go('merchant')">Merchants</a><a href="#faq" onclick="go('faq')">FAQ</a><a href="#support" onclick="go('support')">Support</a>
 <select id="lang" onchange="setLang(this.value)"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="ha">Hausa</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option></select>
 <button class="btn" onclick="openWallet()">Open Wallet</button></nav></header>
 
@@ -68,7 +68,7 @@ footer{border-top:1px solid #23332c;padding:24px 16px;color:#9bb8a9;font-size:13
 <p><button class="btn" onclick="openRegister()">Create Account</button> <button class="btn2" onclick="openWallet()">Open Wallet</button></p></section>
 
 <footer><b>EFIKPAY VENTURES</b><br>
-<a href="#" onclick="openPage('terms')">Terms</a> • <a href="#" onclick="openPage('privacy')">Privacy</a> • <a href="#" onclick="openPage('refund')">Refund Policy</a> • <a href="#" onclick="go('support')">Support</a><br>
+<a href="/wallet/" onclick="openPage('terms')">Terms</a> • <a href="/wallet/" onclick="openPage('privacy')">Privacy</a> • <a href="/wallet/" onclick="openPage('refund')">Refund Policy</a> • <a href="/wallet/" onclick="go('support')">Support</a><br>
 © 2026 EFIKPAY VENTURES. Money moves only after confirmation. Never share your PIN or OTP with anyone.</footer>
 
 <div class="sheet" id="sheet"><div class="sheetbox"><button onclick="closeSheet()" style="float:right;background:none;border:0;color:#fff;font-size:24px">×</button><div id="sheetBody"></div></div></div>
