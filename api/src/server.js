@@ -18,6 +18,8 @@ import { paymentRouter, stripeWebhookHandler } from "./payments.js";
 import paystackRouter, { paystackWebhookHandler } from "./paystack.js";
 
 const app = express();
+app.use("/", express.static(path.join(__dirname, "../../website")));
+app.use("/wallet", express.static(path.join(__dirname, "../../wallet")));
 app.use((req,res,next)=>{ res.set("Cache-Control","no-store, no-cache, must-revalidate"); res.set("Pragma","no-cache"); res.set("Expires","0"); next(); });
 app.get('/api/config', (req, res) => res.json({ env: process.env.APP_ENV === 'production' ? 'live' : 'sandbox' }));
 
@@ -610,8 +612,6 @@ const PORT =
 // --- EFIKPAY VENTURES: Website + Wallet static, wired together ---
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-app.use("/", express.static(path.join(__dirname, "../website")));
-app.use("/wallet", express.static(path.join(__dirname, "../wallet")));
 
 
 // --- EFIKPAY: merchant wire (auto) ---
